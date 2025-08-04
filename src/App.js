@@ -1,23 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import './styles/calendar.css';
+import Calendar from './components/Calendar';
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import Register from './components/Register';
+import Dashboard from './components/Dashboard';
+import Navbar from './components/Navbar';
+import Settings from './components/Settings';
+import Weekly from './components/Weekly';
+
+
+function AppContent() {
+  const location = useLocation();
+
+  const shouldShowNavbar = location.pathname !== '/';
+
+  return (
+    <>
+      {shouldShowNavbar && <Navbar />}
+      <Routes>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/" element={<Register />} />
+        <Route path="/monthly" element={<Calendar />} />
+        <Route path="/weekly" element={<Weekly />} />
+        <Route path="/settings" element={<Settings />} />
+      </Routes>
+    </>
+  );
+}
 
 function App() {
+
+  
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <Router>
+          <AppContent />
+      </Router>
     </div>
   );
 }
